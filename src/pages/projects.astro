@@ -1,72 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { projects } from '../data/projects';
 
-const projects = [
-	{
-		id: 'plant-maintenance-management-system',
-		title: 'Plant Maintenance Management System',
-		subtitle: 'Industrial Operations · Maintenance Planning · Fixed Assets',
-		problem: 'Industrial teams often manage plant equipment, maintenance schedules, and fixed asset records across disconnected tools, which creates delays, weak traceability, and poor visibility into asset performance.',
-		solution: 'A centralized maintenance and fixed asset platform that helps teams manage plants and equipment, convert service needs into work orders, track execution through completion, and monitor asset activity from acquisition to depreciation.',
-		architecture: [
-			{ label: 'Backend', value: 'Laravel application with workflow-driven maintenance modules' },
-			{ label: 'Frontend', value: 'Operational dashboard for plants, work orders, and asset records' },
-			{ label: 'Workflows', value: 'Service requests, work order conversion, assignment, and completion tracking' },
-			{ label: 'Database', value: 'Centralized asset and maintenance history for lifecycle reporting' },
-		],
-		stack: ['Laravel', 'Livewire', 'MySQL', 'Asset Tracking', 'Work Orders', 'TailwindCSS'],
-		color: 'var(--color-caramel)',
-		featured: true,
-	},
-	{
-		id: 'legal-case-management-system',
-		title: 'Legal Case Management System',
-		subtitle: 'Law Firm Operations · Case Tracking · Secure Access',
-		problem: 'Law firms often manage cases, clients, documents, schedules, and billing across separate systems, which slows down daily work and limits visibility into team workload, revenue, and performance.',
-		solution: 'A role-based legal case management platform that centralizes case tracking, client records, document workflows, scheduling, billing, and reporting in one dashboard, with secure authentication and two-factor authentication support for legal teams.',
-		architecture: [
-			{ label: 'Access', value: 'Role-based permissions with secure authentication and 2FA support' },
-			{ label: 'Operations', value: 'Unified dashboard for cases, clients, schedules, and daily legal workflows' },
-			{ label: 'Documents', value: 'Centralized document handling and case-related workflow tracking' },
-			{ label: 'Reporting', value: 'Billing, revenue, workload, and performance visibility in one system' },
-		],
-		stack: ['Role-Based Access', '2FA', 'Case Tracking', 'Document Workflows', 'Billing', 'Reporting'],
-		color: 'var(--color-taupe)',
-		featured: false,
-	},
-	{
-		id: 'retail-automation',
-		title: 'Retail Automation System',
-		subtitle: 'Business Automation · POS Integration · Inventory',
-		problem: 'Retail operations involve repetitive manual processes across inventory, point-of-sale, and customer engagement that are error-prone and time-consuming.',
-		solution: 'A unified automation platform that streamlines retail workflows from inventory management to customer communication, reducing manual intervention by 80%.',
-		architecture: [
-			{ label: 'Backend', value: 'Laravel with event-driven architecture' },
-			{ label: 'Frontend', value: 'Livewire real-time interface' },
-			{ label: 'APIs', value: 'REST APIs for POS and inventory integration' },
-			{ label: 'Database', value: 'MySQL with automated reporting pipelines' },
-		],
-		stack: ['Laravel', 'Livewire', 'MySQL', 'REST APIs', 'TailwindCSS', 'Redis'],
-		color: 'var(--color-sienna)',
-		featured: false,
-	},
-	{
-		id: 'procurement-purchase-to-pay-platform',
-		title: 'Procurement & Purchase-to-Pay Platform',
-		subtitle: 'Procurement Operations · Approvals · Auditability',
-		problem: 'Businesses relying on spreadsheets and email for purchasing struggle with slow approvals, poor traceability, fragmented coordination, and limited visibility across procurement, logistics, and finance.',
-		solution: 'A role-based procurement and purchase-to-pay platform that manages the full lifecycle from purchase requests and multi-level approvals to purchase orders, goods receipt, border-clearance tracking, invoice processing, and finance settlement in a single auditable workflow.',
-		architecture: [
-			{ label: 'Backend', value: 'Laravel services managing requisitions, approvals, orders, receipts, and settlement workflows' },
-			{ label: 'Frontend', value: 'Inertia and React dashboards for procurement, logistics, finance, and admin teams' },
-			{ label: 'Governance', value: 'Policy-based access control, master data management, and end-to-end audit logging' },
-			{ label: 'Operations', value: 'Imported shipment tracking, invoice processing, and cross-functional workflow visibility' },
-		],
-		stack: ['Laravel', 'Inertia', 'React', 'Policy-Based Access', 'Audit Logging', 'P2P Workflows'],
-		color: 'var(--color-caramel)',
-		featured: false,
-	},
-];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Layout title="Projects — Portfolio" activeNav="PROJECTS">
@@ -117,6 +53,8 @@ const projects = [
 					<span class="stack-tag">{tech}</span>
 				))}
 			</div>
+
+			<a href={`${base}projects/${project.id}`} class="cta-link">READ THE CASE STUDY ↗</a>
 		</section>
 	))}
 
@@ -134,13 +72,13 @@ const projects = [
 					<div class="project-row__content">
 						<span class="micro-label">{project.subtitle}</span>
 						<h3 class="headline headline--card">{project.title}</h3>
-						<p class="project-row__desc">{project.problem}</p>
+						<p class="project-row__desc">{project.summary}</p>
 						<div class="stack-row stack-row--sm">
 							{project.stack.slice(0, 4).map((tech) => (
 								<span class="stack-tag">{tech}</span>
 							))}
 						</div>
-						<a href={`#${project.id}`} class="cta-link">VIEW DETAILS ↗</a>
+						<a href={`${base}projects/${project.id}`} class="cta-link">VIEW DETAILS ↗</a>
 					</div>
 				</div>
 			))}

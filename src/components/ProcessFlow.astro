@@ -1,0 +1,194 @@
+---
+// A simple BPMN-style process diagram: start event, tasks, exclusive
+// gateways and an end event, laid out left to right.
+import type { FlowStep } from '../data/projects';
+
+interface Props {
+	title: string;
+	steps: FlowStep[];
+}
+
+const { title, steps } = Astro.props;
+
+const TASK_W = 150;
+const TASK_H = 64;
+const GATE = 60;
+const EVENT_R = 20;
+const GAP = 44;
+const PAD = 24;
+const MID_Y = 96;
+
+function wrap(text: string, max = 18): string[] {
+	const words = text.split(' ');
+	const lines: string[] = [];
+	let line = '';
+	for (const word of words) {
+		const next = line ? `${line} ${word}` : word;
+		if (next.length > max && line) {
+			lines.push(line);
+			line = word;
+		} else {
+			line = next;
+		}
+	}
+	if (line) lines.push(line);
+	return lines;
+}
+
+function widthOf(step: FlowStep): number {
+	if (step.type === 'task') return TASK_W;
+	if (step.type === 'gateway') return GATE;
+	return EVENT_R * 2;
+}
+
+let x = PAD;
+const nodes = steps.map((step) => {
+	const w = widthOf(step);
+	const node = { step, x, w, cx: x + w / 2 };
+	x += w + GAP;
+	return node;
+});
+const width = x - GAP + PAD;
+const height = 200;
+---
+
+<figure class="flow">
+	<figcaption class="micro-label">{title}</figcaption>
+	<div class="flow__scroll">
+		<svg
+			viewBox={`0 0 ${width} ${height}`}
+			width={width}
+			height={height}
+			role="img"
+			aria-label={`${title}: ${steps.map((s) => s.label).join(', then ')}`}
+		>
+			<defs>
+				<marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+					<path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+				</marker>
+			</defs>
+
+			{nodes.slice(0, -1).map((node, i) => (
+				<line
+					class="flow__edge"
+					x1={node.x + node.w}
+					y1={MID_Y}
+					x2={nodes[i + 1].x - 2}
+					y2={MID_Y}
+					marker-end="url(#flow-arrow)"
+				/>
+			))}
+
+			{nodes.map(({ step, x, cx }) => {
+				if (step.type === 'task') {
+					const lines = wrap(step.label);
+					return (
+						<g>
+							<rect class="flow__task" x={x} y={MID_Y - TASK_H / 2} width={TASK_W} height={TASK_H} rx="10" />
+							{lines.map((line, i) => (
+								<text class="flow__text" x={cx} y={MID_Y + (i - (lines.length - 1) / 2) * 15 + 4} text-anchor="middle">{line}</text>
+							))}
+						</g>
+					);
+				}
+				if (step.type === 'gateway') {
+					const lines = wrap(step.label, 16);
+					const other = step.otherwise ? wrap(step.otherwise, 16) : [];
+					return (
+						<g>
+							<polygon
+								class="flow__gateway"
+								points={`${cx},${MID_Y - GATE / 2} ${cx + GATE / 2},${MID_Y} ${cx},${MID_Y + GATE / 2} ${cx - GATE / 2},${MID_Y}`}
+							/>
+							<text class="flow__mark" x={cx} y={MID_Y + 6} text-anchor="middle">×</text>
+							{lines.map((line, i) => (
+								<text class="flow__text flow__text--sm" x={cx} y={MID_Y - GATE / 2 - 10 - (lines.length - 1 - i) * 14} text-anchor="middle">{line}</text>
+							))}
+							{other.map((line, i) => (
+								<text class="flow__text flow__text--alt" x={cx} y={MID_Y + GATE / 2 + 20 + i * 14} text-anchor="middle">{line}</text>
+							))}
+						</g>
+					);
+				}
+				const lines = wrap(step.label, 14);
+				return (
+					<g>
+						<circle class:list={['flow__event', { 'flow__event--end': step.type === 'end' }]} cx={cx} cy={MID_Y} r={EVENT_R} />
+						{lines.map((line, i) => (
+							<text class="flow__text flow__text--sm" x={cx} y={MID_Y + EVENT_R + 20 + i * 14} text-anchor="middle">{line}</text>
+						))}
+					</g>
+				);
+			})}
+		</svg>
+	</div>
+</figure>
+
+<style>
+	.flow {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		color: var(--color-text);
+	}
+
+	.flow__scroll {
+		overflow-x: auto;
+		border: 1px solid var(--color-divider);
+		background: var(--color-surface);
+		padding: 8px 0;
+	}
+
+	.flow svg {
+		display: block;
+	}
+
+	.flow__edge {
+		stroke: var(--color-secondary);
+		stroke-width: 1.5;
+	}
+
+	.flow__task {
+		fill: #fff;
+		stroke: var(--color-text);
+		stroke-width: 1.5;
+	}
+
+	.flow__gateway {
+		fill: #fff;
+		stroke: var(--color-sienna);
+		stroke-width: 1.5;
+	}
+
+	.flow__mark {
+		font-family: var(--font-sans);
+		font-size: 20px;
+		fill: var(--color-sienna);
+	}
+
+	.flow__event {
+		fill: #fff;
+		stroke: var(--color-text);
+		stroke-width: 1.5;
+	}
+
+	.flow__event--end {
+		stroke-width: 4;
+	}
+
+	.flow__text {
+		font-family: var(--font-sans);
+		font-size: 12px;
+		fill: var(--color-text);
+	}
+
+	.flow__text--sm {
+		font-size: 11px;
+		fill: var(--color-secondary);
+	}
+
+	.flow__text--alt {
+		font-size: 11px;
+		fill: var(--color-sienna);
+	}
+</style>

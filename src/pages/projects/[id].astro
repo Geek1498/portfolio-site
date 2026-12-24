@@ -1,0 +1,268 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProcessFlow from '../../components/ProcessFlow.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+	return projects.map((project) => ({
+		params: { id: project.id },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const sections = [
+	{ label: 'Trade-offs', text: project.tradeoffs },
+	{ label: 'Tests', text: project.tests },
+	{ label: 'Deployment', text: project.deployment },
+	{ label: 'Security', text: project.security },
+	{ label: 'Results', text: project.results },
+].filter((section) => section.text);
+---
+
+<Layout title={`${project.title} — Projects`} description={project.summary} activeNav="PROJECTS">
+	<article class="case section-padding">
+		<a href={`${base}projects`} class="back-link">← ALL PROJECTS</a>
+
+		<header class="case__header">
+			<span class="micro-label">{project.subtitle}</span>
+			<h1 class="headline headline--page">{project.title}</h1>
+			<p class="body-text">{project.summary}</p>
+			<p class="code-note">{project.codeNote}</p>
+		</header>
+
+		<div class="problem-solution">
+			<div class="ps-card" style={`background: ${project.color}`}>
+				<span class="ps-label">PROBLEM</span>
+				<p class="ps-text">{project.problem}</p>
+			</div>
+			<div class="ps-card ps-card--light">
+				<span class="ps-label ps-label--dark">SOLUTION</span>
+				<p class="ps-text ps-text--dark">{project.solution}</p>
+			</div>
+		</div>
+
+		{project.process && <ProcessFlow title={project.process.title} steps={project.process.steps} />}
+
+		<section class="case__block">
+			<span class="micro-label">MY ROLE</span>
+			<p class="body-text">{project.role}</p>
+		</section>
+
+		<section class="case__block">
+			<span class="micro-label">WHAT I BUILT</span>
+			<ul class="built-list">
+				{project.built.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<div class="architecture-grid">
+			{project.architecture.map((item) => (
+				<div class="arch-item">
+					<span class="arch-label">{item.label}</span>
+					<p class="arch-value">{item.value}</p>
+				</div>
+			))}
+		</div>
+
+		<div class="detail-grid">
+			{sections.map((section) => (
+				<section class="case__block">
+					<span class="micro-label">{section.label.toUpperCase()}</span>
+					<p class="body-text">{section.text}</p>
+				</section>
+			))}
+		</div>
+
+		<div class="stack-row">
+			{project.stack.map((tech) => (
+				<span class="stack-tag">{tech}</span>
+			))}
+		</div>
+	</article>
+</Layout>
+
+<style>
+	.case {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+
+	.back-link {
+		font-family: var(--font-sans);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 2px;
+		color: var(--color-tertiary);
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		color: var(--color-text);
+	}
+
+	.case__header {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		max-width: 760px;
+	}
+
+	.code-note {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-tertiary);
+	}
+
+	.case__block {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		max-width: 760px;
+	}
+
+	.built-list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding-left: 18px;
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-body);
+	}
+
+	.detail-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 40px;
+	}
+
+	.problem-solution {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.ps-card {
+		padding: 40px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.ps-card--light {
+		background: var(--color-surface);
+	}
+
+	.ps-label {
+		font-family: var(--font-sans);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 3px;
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.ps-label--dark {
+		color: var(--color-tertiary);
+	}
+
+	.ps-text {
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	.ps-text--dark {
+		color: var(--color-secondary);
+	}
+
+	.architecture-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border: 1px solid var(--color-divider);
+	}
+
+	.arch-item {
+		padding: 24px;
+		border-right: 1px solid var(--color-divider);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.arch-item:last-child {
+		border-right: none;
+	}
+
+	.arch-label {
+		font-family: var(--font-sans);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 2px;
+		color: var(--color-tertiary);
+		text-transform: uppercase;
+	}
+
+	.arch-value {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		color: var(--color-secondary);
+		line-height: 1.5;
+	}
+
+	.stack-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.stack-tag {
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		padding: 6px 14px;
+		background: var(--color-text);
+		color: #fff;
+	}
+
+	@media (max-width: 1024px) {
+		.architecture-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.arch-item:nth-child(2) {
+			border-right: none;
+		}
+
+		.arch-item:nth-child(3),
+		.arch-item:nth-child(4) {
+			border-top: 1px solid var(--color-divider);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.problem-solution,
+		.detail-grid,
+		.architecture-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.arch-item {
+			border-right: none;
+			border-bottom: 1px solid var(--color-divider);
+		}
+
+		.arch-item:last-child {
+			border-bottom: none;
+		}
+	}
+</style>

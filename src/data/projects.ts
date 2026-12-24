@@ -23,6 +23,13 @@ export interface Project {
 	results?: string;
 	codeNote: string;
 	process?: { title: string; steps: FlowStep[] };
+	// What kind of build it was, shown in the case study's facts column.
+	kind: string;
+	// Two or three figures for the top of the case study and the project cards.
+	highlights?: { value: string; label: string }[];
+	// A screenshot saved in public/projects/ (for example projects/bar-pos.png), shown on the
+	// cards and the case study. Blur any real client data first.
+	image?: { src: string; alt: string };
 	color: string;
 	featured: boolean;
 }
@@ -77,6 +84,12 @@ export const projects: Project[] = [
 				{ type: 'end', label: 'Work order closed' },
 			],
 		},
+		kind: 'Web app and SAP integration gateway',
+		highlights: [
+			{ value: '400+', label: 'automated tests in the app' },
+			{ value: '86', label: 'gateway tests' },
+			{ value: '7', label: 'fixed user roles' },
+		],
 		color: 'var(--color-caramel)',
 		featured: true,
 	},
@@ -124,6 +137,12 @@ export const projects: Project[] = [
 				{ type: 'end', label: 'Sale recorded' },
 			],
 		},
+		kind: 'API, browser app and Windows app',
+		highlights: [
+			{ value: '67', label: 'API feature tests' },
+			{ value: '12', label: 'browser tests' },
+			{ value: '4 h', label: 'signed offline cashier lease' },
+		],
 		color: 'var(--color-sienna)',
 		featured: true,
 	},
@@ -171,6 +190,11 @@ export const projects: Project[] = [
 				{ type: 'end', label: 'Order complete' },
 			],
 		},
+		kind: 'Web platform',
+		highlights: [
+			{ value: '75', label: 'Pest test cases' },
+			{ value: '6', label: 'linked document stages' },
+		],
 		color: 'var(--color-caramel)',
 		featured: false,
 	},
@@ -216,6 +240,10 @@ export const projects: Project[] = [
 				{ type: 'end', label: 'Sale complete' },
 			],
 		},
+		kind: 'Web app and API',
+		highlights: [
+			{ value: '103', label: 'Pest test cases' },
+		],
 		color: 'var(--color-taupe)',
 		featured: false,
 	},
@@ -258,6 +286,11 @@ export const projects: Project[] = [
 				{ type: 'end', label: 'Vehicle available' },
 			],
 		},
+		kind: 'Dashboard',
+		highlights: [
+			{ value: '39', label: 'Vitest tests' },
+			{ value: '11', label: 'feature modules' },
+		],
 		color: 'var(--color-sienna)',
 		featured: false,
 	},
@@ -286,6 +319,7 @@ export const projects: Project[] = [
 		stack: ['Laravel', 'Next.js', 'ASP.NET Core', 'Role-Based Access', '2FA'],
 		security: 'Role-based permissions, secure authentication and two-factor authentication.',
 		codeNote: 'The code lives in a private organisation repository, and I can walk you through it on request.',
+		kind: 'Web platform',
 		color: 'var(--color-taupe)',
 		featured: false,
 	},

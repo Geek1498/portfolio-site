@@ -16,6 +16,7 @@ interface Props {
 
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sector = project.subtitle.split('·')[0].trim();
 
 const sections = [
 	{ label: 'Trade-offs', text: project.tradeoffs },
@@ -34,26 +35,66 @@ const sections = [
 			<span class="micro-label">{project.subtitle}</span>
 			<h1 class="headline headline--page">{project.title}</h1>
 			<p class="body-text">{project.summary}</p>
-			<p class="code-note">{project.codeNote}</p>
 		</header>
 
-		<div class="problem-solution">
-			<div class="ps-card" style={`background: ${project.color}`}>
-				<span class="ps-label">PROBLEM</span>
-				<p class="ps-text">{project.problem}</p>
-			</div>
-			<div class="ps-card ps-card--light">
-				<span class="ps-label ps-label--dark">SOLUTION</span>
-				<p class="ps-text ps-text--dark">{project.solution}</p>
+		{project.image && (
+			<img class="case__image" src={`${base}${project.image.src}`} alt={project.image.alt} loading="eager" />
+		)}
+
+		<div class="case__intro">
+			<aside class="facts" aria-label="Project facts">
+				<div class="fact">
+					<span class="fact__label">Sector</span>
+					<span class="fact__value">{sector}</span>
+				</div>
+				<div class="fact">
+					<span class="fact__label">Type</span>
+					<span class="fact__value">{project.kind}</span>
+				</div>
+				<div class="fact">
+					<span class="fact__label">My role</span>
+					<span class="fact__value">{project.role}</span>
+				</div>
+				<div class="fact">
+					<span class="fact__label">Code</span>
+					<span class="fact__value">{project.codeNote}</span>
+				</div>
+				<div class="fact">
+					<span class="fact__label">Technology</span>
+					<div class="fact__tags">
+						{project.stack.map((tech) => (
+							<span class="fact__tag">{tech}</span>
+						))}
+					</div>
+				</div>
+			</aside>
+
+			<div class="case__main">
+				{project.highlights && project.highlights.length > 0 && (
+					<div class="highlights">
+						{project.highlights.map((item) => (
+							<div class="highlight">
+								<span class="highlight__value">{item.value}</span>
+								<span class="highlight__label">{item.label}</span>
+							</div>
+						))}
+					</div>
+				)}
+
+				<div class="problem-solution">
+					<div class="ps-card" style={`background: ${project.color}`}>
+						<span class="ps-label">PROBLEM</span>
+						<p class="ps-text">{project.problem}</p>
+					</div>
+					<div class="ps-card ps-card--light">
+						<span class="ps-label ps-label--dark">SOLUTION</span>
+						<p class="ps-text ps-text--dark">{project.solution}</p>
+					</div>
+				</div>
 			</div>
 		</div>
 
 		{project.process && <ProcessFlow title={project.process.title} steps={project.process.steps} />}
-
-		<section class="case__block">
-			<span class="micro-label">MY ROLE</span>
-			<p class="body-text">{project.role}</p>
-		</section>
 
 		<section class="case__block">
 			<span class="micro-label">WHAT I BUILT</span>
@@ -80,11 +121,7 @@ const sections = [
 			))}
 		</div>
 
-		<div class="stack-row">
-			{project.stack.map((tech) => (
-				<span class="stack-tag">{tech}</span>
-			))}
-		</div>
+		<a href={`${base}contact`} class="cta-link case__cta">TALK ABOUT A SIMILAR PROJECT ↗</a>
 	</article>
 </Layout>
 
@@ -119,6 +156,104 @@ const sections = [
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--color-tertiary);
+	}
+
+	.case__image {
+		width: 100%;
+		max-height: 560px;
+		object-fit: cover;
+		object-position: top;
+		border: 1px solid var(--color-divider);
+	}
+
+	.case__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+		gap: 48px;
+		align-items: start;
+	}
+
+	.case__main {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.facts {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.fact {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px 0;
+		border-top: 1px solid var(--color-divider);
+	}
+
+	.fact__label {
+		font-family: var(--font-sans);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: var(--color-tertiary);
+	}
+
+	.fact__value {
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--color-body);
+	}
+
+	.fact__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.fact__tag {
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		padding: 4px 10px;
+		background: var(--color-text);
+		color: #fff;
+	}
+
+	.highlights {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: 24px;
+	}
+
+	.highlight {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-text);
+	}
+
+	.highlight__value {
+		font-family: var(--font-mono);
+		font-size: clamp(40px, 5vw, 64px);
+		font-weight: 200;
+		line-height: 1;
+		color: var(--color-text);
+	}
+
+	.highlight__label {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		color: var(--color-secondary);
+	}
+
+	.case__cta {
+		align-self: flex-start;
 	}
 
 	.case__block {
@@ -246,6 +381,13 @@ const sections = [
 		.arch-item:nth-child(3),
 		.arch-item:nth-child(4) {
 			border-top: 1px solid var(--color-divider);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.case__intro {
+			grid-template-columns: 1fr;
+			gap: 32px;
 		}
 	}
 

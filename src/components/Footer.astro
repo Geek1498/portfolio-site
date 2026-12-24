@@ -1,14 +1,14 @@
 ---
-
+import { site } from '../data/site';
 ---
 
 <div class="divider"></div>
 <footer class="footer">
-	<span class="footer-copy">&copy; 2026 PORTFOLIO</span>
+	<span class="footer-copy">&copy; 2026 {site.name.toUpperCase()}</span>
 	<div class="footer-links">
-		<a href="https://github.com/Geek1498" target="_blank" rel="noopener noreferrer">GITHUB</a>
-		<a href="https://zw.linkedin.com/in/simbarashe-masarakufa" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-		<a href="mailto:hello@example.com">EMAIL</a>
+		<a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB</a>
+		<a href={site.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+		{site.email && <a href={`mailto:${site.email}`}>EMAIL</a>}
 	</div>
 </footer>
 

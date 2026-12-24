@@ -86,8 +86,6 @@ export const projects: Project[] = [
 		},
 		kind: 'Web app and SAP integration gateway',
 		highlights: [
-			{ value: '400+', label: 'automated tests in the app' },
-			{ value: '86', label: 'gateway tests' },
 			{ value: '7', label: 'fixed user roles' },
 		],
 		color: 'var(--color-caramel)',
@@ -139,9 +137,7 @@ export const projects: Project[] = [
 		},
 		kind: 'API, browser app and Windows app',
 		highlights: [
-			{ value: '67', label: 'API feature tests' },
-			{ value: '12', label: 'browser tests' },
-			{ value: '4 h', label: 'signed offline cashier lease' },
+			{ value: '4h', label: 'signed offline cashier lease' },
 		],
 		color: 'var(--color-sienna)',
 		featured: true,
@@ -192,7 +188,6 @@ export const projects: Project[] = [
 		},
 		kind: 'Web platform',
 		highlights: [
-			{ value: '75', label: 'Pest test cases' },
 			{ value: '6', label: 'linked document stages' },
 		],
 		color: 'var(--color-caramel)',
@@ -241,9 +236,6 @@ export const projects: Project[] = [
 			],
 		},
 		kind: 'Web app and API',
-		highlights: [
-			{ value: '103', label: 'Pest test cases' },
-		],
 		color: 'var(--color-taupe)',
 		featured: false,
 	},
@@ -288,7 +280,6 @@ export const projects: Project[] = [
 		},
 		kind: 'Dashboard',
 		highlights: [
-			{ value: '39', label: 'Vitest tests' },
 			{ value: '11', label: 'feature modules' },
 		],
 		color: 'var(--color-sienna)',

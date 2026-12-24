@@ -1,0 +1,116 @@
+---
+// Hero diagram: how a business app stays in step with SAP Business One,
+// drawn from the plant maintenance case study's integration design.
+import { base } from '../data/site';
+
+const steps = [
+	{ title: 'Your business app', note: 'Work orders, spare parts and assets are recorded as they happen' },
+	{ title: 'Encrypted outbox', note: 'Each change waits safely, so a slow SAP server never blocks the floor' },
+	{ title: 'Integration gateway', note: 'Sends one idempotent command, so a retry never posts twice' },
+	{ title: 'SAP Business One', note: 'Service Layer updates partners, items and stock' },
+];
+---
+
+<figure class="sync">
+	<figcaption class="sync__caption">How my systems stay in step with SAP Business One</figcaption>
+	<ol class="sync__steps">
+		{steps.map((step, i) => (
+			<li class:list={['sync__step', { 'sync__step--sap': i === steps.length - 1 }]}>
+				<span class="sync__title">{step.title}</span>
+				<span class="sync__note">{step.note}</span>
+			</li>
+		))}
+	</ol>
+	<p class="sync__back">↺ An inbox brings SAP's changes back, and SAP wins any clash.</p>
+	<a class="sync__link" href={`${base}projects/plant-maintenance-management-system`}>See it in the plant maintenance case study ↗</a>
+</figure>
+
+<style>
+	.sync {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 28px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-divider);
+	}
+
+	.sync__caption {
+		font-family: var(--font-sans);
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: var(--color-tertiary);
+	}
+
+	.sync__steps {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		counter-reset: sync;
+	}
+
+	.sync__step {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 14px 16px;
+		background: #fff;
+		border: 1px solid var(--color-divider);
+	}
+
+	.sync__step:not(:last-child)::after {
+		content: '↓';
+		position: absolute;
+		left: 50%;
+		bottom: -26px;
+		transform: translateX(-50%);
+		font-size: 16px;
+		line-height: 24px;
+		color: var(--color-text);
+	}
+
+	.sync__step--sap {
+		background: var(--color-text);
+		border-color: var(--color-text);
+	}
+
+	.sync__title {
+		font-family: var(--font-mono);
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.sync__note {
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.45;
+		color: var(--color-body);
+	}
+
+	.sync__step--sap .sync__title,
+	.sync__step--sap .sync__note {
+		color: #fff;
+	}
+
+	.sync__back {
+		font-family: var(--font-sans);
+		font-size: 14px;
+		color: var(--color-body);
+	}
+
+	.sync__link {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: var(--color-text);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

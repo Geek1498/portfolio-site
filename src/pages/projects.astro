@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 <Layout title="Projects — Simba Masarakufa" activeNav="PROJECTS">
 	<!-- Hero -->
-	<section class="hero section-padding" data-aos="fade-up">
+	<section class="hero section-padding">
 		<span class="micro-label">PROJECTS</span>
 		<h1 class="headline headline--page">
 			Systems I've<br />Built
@@ -29,18 +29,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 			</div>
 
 			<div class="problem-solution">
-				<div class="ps-card" style={`background: ${project.color}`} data-aos="fade-right">
+				<div class="ps-card" style={`background: ${project.color}`}>
 					<span class="ps-label">PROBLEM</span>
 					<p class="ps-text">{project.problem}</p>
 				</div>
-				<div class="ps-card ps-card--light" data-aos="fade-left">
+				<div class="ps-card ps-card--light">
 					<span class="ps-label ps-label--dark">SOLUTION</span>
 					<p class="ps-text ps-text--dark">{project.solution}</p>
 				</div>
 			</div>
 
 			{project.highlights && project.highlights.length > 0 && (
-				<div class="highlights" data-aos="fade-up">
+				<div class="highlights">
 					{project.highlights.map((item) => (
 						<div class="highlight">
 							<span class="highlight__value">{item.value}</span>
@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 				</div>
 			)}
 
-			<div class="architecture-grid" data-aos="fade-up">
+			<div class="architecture-grid">
 				{project.architecture.map((item) => (
 					<div class="arch-item">
 						<span class="arch-label">{item.label}</span>
@@ -59,7 +59,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 				))}
 			</div>
 
-			<div class="stack-row" data-aos="fade-up">
+			<div class="stack-row">
 				{project.stack.map((tech) => (
 					<span class="stack-tag">{tech}</span>
 				))}
@@ -76,7 +76,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		<span class="micro-label">MORE PROJECTS</span>
 		<div class="projects-list">
 			{projects.filter(p => !p.featured).map((project, i) => (
-				<div class:list={['project-row', { 'project-row--reverse': i % 2 !== 0 }]} data-aos="fade-up" data-aos-delay={i * 100}>
+				<div class:list={['project-row', { 'project-row--reverse': i % 2 !== 0 }]}>
 					<a href={`${base}projects/${project.id}`} class="project-row__image" style={`background: ${project.color}`} aria-label={`${project.title} case study`}>
 						{project.image ? (
 							<img src={`${base}${project.image.src}`} alt={project.image.alt} loading="lazy" />
@@ -149,7 +149,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 	.ps-label {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 500;
 		letter-spacing: 3px;
 		color: rgba(255, 255, 255, 0.7);
@@ -197,7 +197,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 	.arch-label {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 500;
 		letter-spacing: 2px;
 		color: var(--color-tertiary);
@@ -206,7 +206,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 	.arch-value {
 		font-family: var(--font-sans);
-		font-size: 13px;
+		font-size: 15px;
 		color: var(--color-secondary);
 		line-height: 1.5;
 	}
@@ -227,7 +227,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 	}
 
 	.stack-tag {
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 500;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -311,7 +311,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 	}
 
 	.row-figure__label {
-		font-size: 13px;
+		font-size: 15px;
 		color: rgba(255, 255, 255, 0.85);
 	}
 
@@ -338,7 +338,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 	}
 
 	.highlight__label {
-		font-size: 13px;
+		font-size: 15px;
 		color: var(--color-secondary);
 	}
 
@@ -356,13 +356,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 	}
 
 	.project-row__desc {
-		font-size: 13px;
+		font-size: 15px;
 		color: var(--color-secondary);
 		line-height: 1.6;
 	}
 
 	.stack-row--sm .stack-tag {
-		font-size: 9px;
+		font-size: 11px;
 		padding: 4px 10px;
 	}
 

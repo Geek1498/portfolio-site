@@ -30,7 +30,7 @@ const philosophy = [
 <Layout title="About — Simba Masarakufa" activeNav="ABOUT">
 	<!-- Hero -->
 	<section class="hero section-padding">
-		<div class="hero-content" data-aos="fade-right">
+		<div class="hero-content">
 			<span class="micro-label">ABOUT</span>
 			<h1 class="headline headline--page">
 				Systems-Focused<br />Developer
@@ -41,7 +41,7 @@ const philosophy = [
 				technology — creating systems that actually move operations forward.
 			</p>
 		</div>
-		<div class="hero-photo" data-aos="fade-left">
+		<div class="hero-photo">
 			<img
 				src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}profile.jpg`}
 				alt="Profile portrait"
@@ -58,7 +58,7 @@ const philosophy = [
 		<span class="micro-label">WHAT I FOCUS ON</span>
 		<div class="focus-grid">
 			{focusAreas.map((area, i) => (
-				<div class="focus-card card-hover" style={`background: ${area.color}`} data-aos="fade-up" data-aos-delay={i * 100}>
+				<div class="focus-card card-hover" style={`background: ${area.color}`}>
 					<h3 class="headline headline--card focus-card__title">{area.title}</h3>
 					<p class="focus-card__desc">{area.description}</p>
 				</div>
@@ -73,7 +73,7 @@ const philosophy = [
 		<span class="micro-label">DEVELOPMENT PHILOSOPHY</span>
 		<div class="philosophy-grid">
 			{philosophy.map((item, i) => (
-				<div class="philosophy-col" data-aos="fade-up" data-aos-delay={i * 100}>
+				<div class="philosophy-col">
 					<h3 class="philosophy-title">{item.title}</h3>
 					<p class="philosophy-desc">{item.description}</p>
 				</div>
@@ -134,7 +134,7 @@ const philosophy = [
 	}
 
 	.focus-card__desc {
-		font-size: 13px;
+		font-size: 15px;
 		color: rgba(255, 255, 255, 0.8);
 		line-height: 1.6;
 	}
@@ -172,7 +172,7 @@ const philosophy = [
 	}
 
 	.philosophy-desc {
-		font-size: 13px;
+		font-size: 15px;
 		color: var(--color-secondary);
 		line-height: 1.5;
 	}

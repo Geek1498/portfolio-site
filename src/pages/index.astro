@@ -1,31 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { projects } from '../data/projects';
+import { site, base } from '../data/site';
 
+// Featured case studies first, then the next ones in order, three in all.
 const featuredProjects = [
-	{
-		title: 'Plant Maintenance Management System',
-		description: 'Integrated maintenance and fixed asset management for plants, equipment, work orders, and asset lifecycle tracking.',
-		stack: ['Laravel', 'Livewire', 'Work Orders', 'Asset Tracking'],
-		color: 'var(--color-caramel)',
-	},
-	{
-		title: 'Legal Case Management System',
-		description: 'Role-based law firm operations platform for case tracking, client records, document workflows, scheduling, billing, reporting, and 2FA-secured access.',
-		stack: ['Case Tracking', '2FA', 'Billing', 'Reporting'],
-		color: 'var(--color-taupe)',
-	},
-	{
-		title: 'Retail Automation System',
-		description: 'End-to-end automation for retail operations including inventory, POS, and customer engagement.',
-		stack: ['Laravel', 'Livewire', 'REST APIs', 'MySQL'],
-		color: 'var(--color-sienna)',
-	},
-];
+	...projects.filter((p) => p.featured),
+	...projects.filter((p) => !p.featured),
+].slice(0, 3);
+
+const talk = site.bookingUrl
+	? { label: 'BOOK A CALL', href: site.bookingUrl, external: true }
+	: { label: "LET'S TALK", href: `${base}contact`, external: false };
 
 const skills = [
 	{
 		category: 'Backend',
-		items: ['Laravel', 'PHP', 'REST APIs', 'WebSockets', 'Role-Based Access Control'],
+		items: ['Laravel', 'PHP', 'ASP.NET Core', 'Python and FastAPI', 'PostgreSQL', 'REST APIs'],
 	},
 	{
 		category: 'Frontend',
@@ -37,25 +28,32 @@ const skills = [
 	},
 	{
 		category: 'Systems',
-		items: ['Server Fundamentals', 'Cloud Fundamentals', 'API Integrations', 'Business Process Automation'],
+		items: ['SAP Business One Service Layer', 'API Integrations', 'Role-Based Access Control', 'Business Process Automation'],
 	},
 ];
 ---
 
-<Layout title="Portfolio — Full-Stack Developer" activeNav="HOME">
+<Layout activeNav="HOME">
 	<!-- Hero Section -->
 	<section class="hero section-padding">
-		<span class="micro-label" data-aos="fade-up">FULL-STACK DEVELOPER</span>
+		<span class="micro-label" data-aos="fade-up">FULL-STACK DEVELOPER · SAP BUSINESS ONE INTEGRATION</span>
 		<h1 class="headline headline--hero" data-aos="fade-up" data-aos-delay="100">
 			Building Systems<br />That Move<br />Business Forward
 		</h1>
 		<p class="body-text" data-aos="fade-up" data-aos-delay="200">
-			Full-Stack Developer specializing in Laravel, Next.js, AI-powered systems,
-			and business automation. I build real-world tools that solve real problems.
+			I'm Simba, a full-stack developer in Harare. I build maintenance, procurement,
+			inventory and point-of-sale systems for businesses, and connect them to
+			SAP Business One.
 		</p>
 		<div class="hero-ctas" data-aos="fade-up" data-aos-delay="300">
-			<a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}projects`} class="cta-link">VIEW PROJECTS ↗</a>
-			<a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}contact`} class="cta-link">CONTACT ME ↗</a>
+			<a href={`${base}projects`} class="cta-link">SEE CASE STUDIES ↗</a>
+			<a
+				href={talk.href}
+				class="cta-link"
+				{...(talk.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+			>
+				{talk.label} ↗
+			</a>
 		</div>
 	</section>
 
@@ -85,18 +83,32 @@ const skills = [
 		<span class="micro-label">FEATURED WORK</span>
 		<div class="projects-grid">
 			{featuredProjects.map((project, i) => (
-				<div class="project-card card-hover" style={`background: ${project.color}`} data-aos="fade-up" data-aos-delay={i * 100}>
+				<a
+					href={`${base}projects/${project.id}`}
+					class="project-card card-hover"
+					style={`background: ${project.color}`}
+					data-aos="fade-up"
+					data-aos-delay={i * 100}
+				>
+					{project.image ? (
+						<img class="project-card__image" src={`${base}${project.image.src}`} alt={project.image.alt} loading="lazy" />
+					) : project.highlights?.[0] && (
+						<div class="project-card__figure">
+							<span class="project-card__value">{project.highlights[0].value}</span>
+							<span class="project-card__label">{project.highlights[0].label}</span>
+						</div>
+					)}
 					<div class="project-card__inner">
 						<h3 class="headline headline--card project-card__title">{project.title}</h3>
-						<p class="project-card__desc">{project.description}</p>
+						<p class="project-card__desc">{project.summary}</p>
 						<div class="project-card__stack">
-							{project.stack.map((tech) => (
+							{project.stack.slice(0, 4).map((tech) => (
 								<span class="tech-tag">{tech}</span>
 							))}
 						</div>
-						<a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}projects`} class="cta-link project-card__cta">VIEW PROJECT ↗</a>
+						<span class="cta-link project-card__cta">READ THE CASE STUDY ↗</span>
 					</div>
-				</div>
+				</a>
 			))}
 		</div>
 	</section>
@@ -179,6 +191,42 @@ const skills = [
 	.project-card {
 		padding: 0;
 		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.project-card__image {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.project-card__figure {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 32px 32px 0;
+	}
+
+	.project-card__value {
+		font-family: var(--font-mono);
+		font-size: clamp(40px, 4vw, 56px);
+		font-weight: 200;
+		line-height: 1;
+		color: #fff;
+	}
+
+	.project-card__label {
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.8);
+	}
+
+	.project-card:focus-visible {
+		outline: 2px solid var(--color-text);
+		outline-offset: 4px;
 	}
 
 	.project-card__inner {

@@ -5,7 +5,7 @@ import { projects } from '../data/projects';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<Layout title="Projects — Portfolio" activeNav="PROJECTS">
+<Layout title="Projects — Simba Masarakufa" activeNav="PROJECTS">
 	<!-- Hero -->
 	<section class="hero section-padding" data-aos="fade-up">
 		<span class="micro-label">PROJECTS</span>
@@ -39,6 +39,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 				</div>
 			</div>
 
+			{project.highlights && project.highlights.length > 0 && (
+				<div class="highlights" data-aos="fade-up">
+					{project.highlights.map((item) => (
+						<div class="highlight">
+							<span class="highlight__value">{item.value}</span>
+							<span class="highlight__label">{item.label}</span>
+						</div>
+					))}
+				</div>
+			)}
+
 			<div class="architecture-grid" data-aos="fade-up">
 				{project.architecture.map((item) => (
 					<div class="arch-item">
@@ -66,9 +77,20 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		<div class="projects-list">
 			{projects.filter(p => !p.featured).map((project, i) => (
 				<div class:list={['project-row', { 'project-row--reverse': i % 2 !== 0 }]} data-aos="fade-up" data-aos-delay={i * 100}>
-					<div class="project-row__image" style={`background: ${project.color}`}>
-						<span class="screenshot-placeholder">{project.title.toUpperCase()}</span>
-					</div>
+					<a href={`${base}projects/${project.id}`} class="project-row__image" style={`background: ${project.color}`} aria-label={`${project.title} case study`}>
+						{project.image ? (
+							<img src={`${base}${project.image.src}`} alt={project.image.alt} loading="lazy" />
+						) : project.highlights?.[0] ? (
+							<span class="row-figure">
+								<span class="row-figure__value">{project.highlights[0].value}</span>
+								<span class="row-figure__label">{project.highlights[0].label}</span>
+							</span>
+						) : (
+							<span class="row-figure">
+								<span class="row-figure__label">{project.kind}</span>
+							</span>
+						)}
+					</a>
 					<div class="project-row__content">
 						<span class="micro-label">{project.subtitle}</span>
 						<h3 class="headline headline--card">{project.title}</h3>
@@ -264,8 +286,60 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		justify-content: center;
 	}
 
-	.project-row__image .screenshot-placeholder {
-		color: rgba(255, 255, 255, 0.7);
+	.project-row__image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.row-figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 24px;
+		text-align: center;
+		color: #fff;
+	}
+
+	.row-figure__value {
+		font-family: var(--font-mono);
+		font-size: clamp(48px, 6vw, 80px);
+		font-weight: 200;
+		line-height: 1;
+	}
+
+	.row-figure__label {
+		font-size: 13px;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.highlights {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: 24px;
+	}
+
+	.highlight {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-text);
+	}
+
+	.highlight__value {
+		font-family: var(--font-mono);
+		font-size: clamp(40px, 5vw, 64px);
+		font-weight: 200;
+		line-height: 1;
+		color: var(--color-text);
+	}
+
+	.highlight__label {
+		font-size: 13px;
+		color: var(--color-secondary);
 	}
 
 	.project-row__content {

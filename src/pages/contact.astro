@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const hasBooking = Boolean(site.bookingUrl);
 ---
 
-<Layout title="Contact — Portfolio" activeNav="CONTACT">
+<Layout title={`Contact — ${site.name}`} activeNav="CONTACT">
 	<section class="contact section-padding">
 		<div class="contact-grid">
 			<!-- Left: Info -->
@@ -18,47 +21,62 @@ import Layout from '../layouts/Layout.astro';
 				</p>
 
 				<div class="contact-links">
+					{hasBooking && (
+						<div class="contact-link-item">
+							<span class="contact-link-label">CALL</span>
+							<a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="cta-link">BOOK A CALL ↗</a>
+						</div>
+					)}
+					{site.email && (
+						<div class="contact-link-item">
+							<span class="contact-link-label">EMAIL</span>
+							<a href={`mailto:${site.email}`} class="cta-link contact-email">{site.email}</a>
+						</div>
+					)}
 					<div class="contact-link-item">
 						<span class="contact-link-label">GITHUB</span>
-						<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cta-link">VIEW PROFILE ↗</a>
+						<a href={site.github} target="_blank" rel="noopener noreferrer" class="cta-link">VIEW PROFILE ↗</a>
 					</div>
 					<div class="contact-link-item">
 						<span class="contact-link-label">LINKEDIN</span>
-						<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="cta-link">CONNECT ↗</a>
-					</div>
-					<div class="contact-link-item">
-						<span class="contact-link-label">EMAIL</span>
-						<a href="mailto:hello@example.com" class="cta-link">SEND EMAIL ↗</a>
+						<a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="cta-link">CONNECT ↗</a>
 					</div>
 				</div>
 			</div>
 
 			<!-- Right: Form -->
 			<div class="contact-form-wrapper" data-aos="fade-left">
-				<form class="contact-form" action="#" method="POST">
+				<form
+					class="contact-form"
+					id="contact-form"
+					action={site.formEndpoint || undefined}
+					method="POST"
+					data-endpoint={site.formEndpoint}
+					data-email={site.email}
+				>
 					<div class="form-row">
 						<div class="form-group">
 							<label for="name" class="form-label">NAME</label>
-							<input type="text" id="name" name="name" class="form-input" required />
+							<input type="text" id="name" name="name" class="form-input" autocomplete="name" required />
 						</div>
 						<div class="form-group">
 							<label for="email" class="form-label">EMAIL</label>
-							<input type="email" id="email" name="email" class="form-input" required />
+							<input type="email" id="email" name="email" class="form-input" autocomplete="email" required />
 						</div>
 					</div>
 
 					<div class="form-row">
 						<div class="form-group">
 							<label for="company" class="form-label">COMPANY (OPTIONAL)</label>
-							<input type="text" id="company" name="company" class="form-input" />
+							<input type="text" id="company" name="company" class="form-input" autocomplete="organization" />
 						</div>
 						<div class="form-group">
 							<label for="project-type" class="form-label">PROJECT TYPE</label>
 							<select id="project-type" name="project-type" class="form-input" required>
 								<option value="" disabled selected>Select a type</option>
+								<option value="sap-b1">SAP Business One Integration</option>
 								<option value="backend">Backend Development</option>
 								<option value="dashboard">Dashboard Development</option>
-								<option value="erp">ERP Integration</option>
 								<option value="ai">AI-Powered Tools</option>
 								<option value="automation">Business Automation</option>
 								<option value="other">Other</option>
@@ -78,18 +96,78 @@ import Layout from '../layouts/Layout.astro';
 					</div>
 
 					<div class="form-group">
-						<label for="message" class="form-label">MESSAGE</label>
+						<label for="message" class="form-label">WHAT WOULD HELP ME TO KNOW BEFORE WE TALK?</label>
 						<textarea id="message" name="message" class="form-input form-textarea" rows="5" required></textarea>
 					</div>
 
-					<button type="submit" class="submit-btn">
+					<button type="submit" class="submit-btn" id="submit-btn">
 						SEND INQUIRY ↗
 					</button>
+					<p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
 				</form>
 			</div>
 		</div>
 	</section>
 </Layout>
+
+<script>
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const statusEl = document.getElementById('form-status');
+	const button = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+	const show = (text: string, ok: boolean) => {
+		if (!statusEl) return;
+		statusEl.textContent = text;
+		statusEl.hidden = false;
+		statusEl.classList.toggle('form-status--error', !ok);
+	};
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		const endpoint = form.dataset.endpoint ?? '';
+		const email = form.dataset.email ?? '';
+		const data = new FormData(form);
+		const fallback = email
+			? `Something went wrong. Please email me at ${email} instead.`
+			: 'Something went wrong. Please reach me on LinkedIn instead.';
+
+		if (!endpoint) {
+			if (!email) {
+				show(fallback, false);
+				return;
+			}
+			const subject = `Project enquiry from ${data.get('name') ?? ''}`;
+			const body = [
+				`Name: ${data.get('name') ?? ''}`,
+				`Email: ${data.get('email') ?? ''}`,
+				`Company: ${data.get('company') ?? ''}`,
+				`Project type: ${data.get('project-type') ?? ''}`,
+				`Budget: ${data.get('budget') ?? ''}`,
+				'',
+				String(data.get('message') ?? ''),
+			].join('\n');
+			window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+			show(`Your email app should open with the enquiry filled in. If it doesn't, email me at ${email}.`, true);
+			return;
+		}
+
+		if (button) button.disabled = true;
+		try {
+			const response = await fetch(endpoint, {
+				method: 'POST',
+				body: data,
+				headers: { Accept: 'application/json' },
+			});
+			if (!response.ok) throw new Error(String(response.status));
+			form.reset();
+			show("Thanks, your enquiry is on its way. I'll reply within 24 hours.", true);
+		} catch {
+			show(fallback, false);
+		} finally {
+			if (button) button.disabled = false;
+		}
+	});
+</script>
 
 <style>
 	/* ── Layout ── */
@@ -201,6 +279,28 @@ import Layout from '../layouts/Layout.astro';
 
 	.submit-btn:active {
 		transform: translateY(0);
+	}
+
+	.submit-btn:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	.form-status {
+		font-family: var(--font-sans);
+		font-size: 14px;
+		color: var(--color-text);
+		padding: 12px 16px;
+		background: var(--color-surface);
+		border-left: 3px solid var(--color-caramel);
+	}
+
+	.form-status--error {
+		border-left-color: var(--color-sienna);
+	}
+
+	.contact-email {
+		text-transform: none;
 	}
 
 	/* ── Responsive ── */

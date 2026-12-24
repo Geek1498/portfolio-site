@@ -62,7 +62,7 @@ const posts = [
 
 <Layout title="Blog — Simba Masarakufa" activeNav="BLOG">
 	<!-- Hero -->
-	<section class="hero section-padding" data-aos="fade-up">
+	<section class="hero section-padding">
 		<span class="micro-label">BLOG</span>
 		<h1 class="headline headline--page">
 			Technical<br />Writing &amp;<br />Insights
@@ -76,7 +76,7 @@ const posts = [
 	<div class="divider"></div>
 
 	<!-- Featured Post -->
-	<section class="featured-post" data-aos="fade-up">
+	<section class="featured-post">
 		<div class="featured-image">
 			<span class="featured-image-text">FEATURED<br />ARTICLE<br />IMAGE</span>
 		</div>
@@ -98,7 +98,7 @@ const posts = [
 		<span class="micro-label">ALL ARTICLES</span>
 		<div class="blog-grid">
 			{posts.map((post, i) => (
-				<article class:list={['blog-card', 'card-hover', { 'blog-card--light': post.light }]} style={`background: ${post.color}`} data-aos="fade-up" data-aos-delay={i * 100}>
+				<article class:list={['blog-card', 'card-hover', { 'blog-card--light': post.light }]} style={`background: ${post.color}`}>
 					<div class="blog-card__tag" style={post.light ? `background: var(--color-sienna)` : `background: var(--color-text)`}>
 						<span>{post.category}</span>
 					</div>
@@ -170,7 +170,7 @@ const posts = [
 
 	.featured-tag span {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 500;
 		letter-spacing: 2px;
 		color: #fff;
@@ -178,7 +178,7 @@ const posts = [
 
 	.featured-date {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 400;
 		letter-spacing: 2px;
 		color: var(--color-tertiary);
@@ -224,7 +224,7 @@ const posts = [
 
 	.blog-card__tag span {
 		font-family: var(--font-sans);
-		font-size: 9px;
+		font-size: 11px;
 		font-weight: 500;
 		letter-spacing: 2px;
 		color: #fff;
@@ -232,7 +232,7 @@ const posts = [
 
 	.blog-card__date {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 400;
 		letter-spacing: 2px;
 		color: rgba(255, 255, 255, 0.7);
@@ -251,7 +251,7 @@ const posts = [
 	}
 
 	.blog-card__desc {
-		font-size: 13px;
+		font-size: 15px;
 		color: rgba(255, 255, 255, 0.8);
 		line-height: 1.5;
 	}

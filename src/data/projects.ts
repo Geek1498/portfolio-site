@@ -141,7 +141,7 @@ export const projects: Project[] = [
 		highlights: [
 			{ value: '67', label: 'API feature tests' },
 			{ value: '12', label: 'browser tests' },
-			{ value: '4 h', label: 'signed offline cashier lease' },
+			{ value: '4h', label: 'signed offline cashier lease' },
 		],
 		color: 'var(--color-sienna)',
 		featured: true,

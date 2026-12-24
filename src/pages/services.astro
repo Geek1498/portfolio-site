@@ -47,7 +47,7 @@ const services = [
 
 <Layout title="Services — Simba Masarakufa" activeNav="SERVICES">
 	<!-- Hero -->
-	<section class="hero section-padding" data-aos="fade-up">
+	<section class="hero section-padding">
 		<span class="micro-label">SERVICES</span>
 		<h1 class="headline headline--page">
 			What I<br />Can Build<br />For You
@@ -64,7 +64,7 @@ const services = [
 	<section class="services section-padding">
 		<div class="services-grid">
 			{services.map((service, i) => (
-				<div class="service-card card-hover" style={`background: ${service.color}`} data-aos="fade-up" data-aos-delay={i * 100}>
+				<div class="service-card card-hover" style={`background: ${service.color}`}>
 					<span class="service-number">{service.number}</span>
 					<div class="service-content">
 						<h3 class="headline headline--card service-title">{service.title}</h3>
@@ -156,7 +156,7 @@ const services = [
 	}
 
 	.service-label {
-		font-size: 9px;
+		font-size: 11px;
 		font-weight: 500;
 		letter-spacing: 2px;
 		color: rgba(255, 255, 255, 0.5);
@@ -164,7 +164,7 @@ const services = [
 	}
 
 	.service-value {
-		font-size: 13px;
+		font-size: 15px;
 		color: rgba(255, 255, 255, 0.85);
 		line-height: 1.5;
 	}
